@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Tracker - Weighted Calisthenics</title>
+  <link rel="manifest" href="/manifest.json">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#10b981', // emerald green
+            surface: '#1f2937',
+            background: '#111827',
+            'surface-light': '#374151',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #111827; color: #e5e7eb; font-family: 'Inter', sans-serif; }
+    .card { background: #1f2937; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1rem; }
+    .btn { background: #10b981; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; cursor: pointer; }
+    .btn:hover { background: #059669; }
+    input, select, textarea { background: #374151; color: white; border: 1px solid #4b5563; border-radius: 0.375rem; padding: 0.5rem; width: 100%; margin-bottom: 0.5rem; }
+    .exercise-row { border-bottom: 1px solid #374151; padding: 0.75rem 0; }
+  </style>
+</head>
+<body class="p-4 max-w-4xl mx-auto">
+  <header class="mb-6 text-center">
+    <h1 class="text-3xl font-bold text-emerald-400">Weighted Calisthenics Tracker</h1>
+    <p class="text-gray-400">Log your workouts, track progress, get stronger</p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Left Column -->
+    <div class="md:col-span-2 space-y-6">
+      <!-- Today's Workout -->
+      <div class="card">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-300">Today's Workout</h2>
+        <div id="today-workout" class="space-y-4"></div>
+      </div>
+
+      <!-- Quick Log Entry -->
+      <div class="card">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-300">Log Exercise</h2>
+        <form id="log-form">
+          <select id="exercise-select" required><option value="">Select exercise...</option></select>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="number" id="weight" placeholder="Weight (kg)" min="0" step="2.5">
+            <input type="number" id="reps" placeholder="Reps" min="1" required>
+            <input type="number" id="sets" placeholder="Sets" min="1" value="3" required>
+          </div>
+          <input type="number" id="rest" placeholder="Rest between sets (sec)" min="0">
+          <label class="flex items-center gap-2">
+            <span>RPE (1-10):</span>
+            <input type="range" id="rpe" min="1" max="10" value="7" class="w-24">
+            <span id="rpe-val">7</span>
+          </label>
+          <textarea id="notes" placeholder="Notes: fatigue, pain, form, how it felt..." rows="3"></textarea>
+          <button type="submit" class="btn w-full">Save Entry</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="space-y-6">
+      <!-- Progress Chart -->
+      <div class="card">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-300">Progress</h2>
+        <select id="progress-exercise" class="mb-4"><option value="">Choose exercise...</option></select>
+        <canvas id="progress-chart" height="200"></canvas>
+      </div>
+
+      <!-- Recent Logs -->
+      <div class="card">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-300">Recent Entries</h2>
+        <div id="recent-logs" class="text-sm"></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="card">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-300">This Week</h2>
+        <div class="grid grid-cols-2 gap-4 text-center">
+          <div class="bg-gray-700 p-3 rounded">
+            <div class="text-2xl font-bold text-emerald-400" id="total-volume">0</div>
+            <div class="text-xs text-gray-400">Total Volume</div>
+          </div>
+          <div class="bg-gray-700 p-3 rounded">
+            <div class="text-2xl font-bold text-blue-400" id="sessions-count">0</div>
+            <div class="text-xs text-gray-400">Sessions</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="card">
+        <h2 class="text-xl font-semibold mb-4 text-emerald-300">Settings</h2>
+        <p class="text-sm text-gray-400 mb-2">To sync your logs to GitHub, create a Personal Access Token with 'gist' scope and enter it below.</p>
+        <input type="password" id="gh-token" placeholder="GitHub Personal Access Token" class="mb-2">
+        <button onclick="syncToGitHub()" class="btn w-full mb-2">Sync to GitHub Gist</button>
+        <div id="sync-status" class="text-xs text-gray-400"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden storage -->
+  <script src="app.js"></script>
+</body>
+</html>
